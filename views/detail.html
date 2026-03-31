@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail úkolu</title>
+</head>
+<body>
+    <h1>Upravit úkol</h1>
+    <hr>
+
+    <form action="/update-todo/<%= todo.id %>" method="POST">
+        <h2><%= todo.title %></h2>
+        <p>ID úkolu: <%= todo.id %></p>
+        <p>Priorita: <%= todo.priority %></p>
+        <p>Stav: <%= todo.done === true ? 'Splněno' : 'Nesplněno' %></p>
+        <hr>
+        <p>Upravit název úkolu: </p>
+        <input type="text" name="title" value="<%= todo.title %>" required>
+        <br>
+        <p>Priorita:</p>
+        <select name="priority">
+            <option value="low" <%= todo.priority === 'low' ? 'selected' : '' %>>Low</option>
+            <option value="normal" <%= todo.priority === 'normal' ? 'selected' : '' %>>Normal</option> 
+            <option value="high" <%= todo.priority === 'high' ? 'selected' : '' %>>High</option>
+        </select>
+        <br><br>
+        <button type="submit">Uložit změny</button>
+    </form>
+    <hr>
+    <% if(todo.done) { %>
+    <form action="/done-todo/<%= todo.id %>" method="POST">
+        <button type="submit" style="color: blue;">Označit jako nesplněné</button>
+    </form>
+    <% } else { %>
+    <form action="/done-todo/<%= todo.id %>" method="POST">
+        <button type="submit" style="color: green;">Označit jako splněné</button>
+    </form>
+    <% } %>
+    <br>
+    <form action="/delete-todo/<%= todo.id %>" method="POST">
+        <button type="submit" style="color: red;">Smazat tento úkol</button>
+    </form>
+    <hr>
+    <a href="/">← Zpět na seznam</a>
+</body>
+</html>
